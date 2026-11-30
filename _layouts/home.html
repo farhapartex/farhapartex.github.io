@@ -22,7 +22,7 @@ layout: default
   <ul class="rows">
     {% for job in page.experience %}
       <li class="row">
-        <span class="row-main">{{ job.role }}{% if job.company %}, {% if job.url %}<a href="{{ job.url }}" target="_blank" rel="noopener">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}{% endif %}</span>
+        <span class="row-main">{{ job.role }}{% if job.company %}, {% if job.url %}<a href="{{ job.url }}" target="_blank" rel="noopener">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}{% endif %}{% if job.type %}<span class="row-sub">{{ job.type }}</span>{% endif %}</span>
         <span class="row-side">{{ job.period }}</span>
       </li>
     {% endfor %}
