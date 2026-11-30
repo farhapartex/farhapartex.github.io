@@ -18,6 +18,7 @@ Regular paragraphs, **bold**, *italic*, `inline code` and [links](https://github
 def greet(name: str) -> str:
     return f"Hello, {name}!"
 
+
 print(greet("World"))
 ```
 

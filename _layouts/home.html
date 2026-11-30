@@ -1,63 +1,75 @@
 ---
 layout: default
 ---
-{% assign p = site.data.profile %}
-
-<section class="hero">
-  {% if p.photo %}<img class="avatar" src="{{ p.photo | relative_url }}" alt="{{ p.name }}">{% endif %}
-  <div>
-    <p class="eyebrow">{{ p.role }}{% if p.location %} · {{ p.location }}{% endif %}</p>
-    <h1 class="hero-title">Hi, I'm {{ p.name }}</h1>
-    <div class="hero-bio">{{ p.bio | markdownify }}</div>
+<section class="intro">
+  <p class="label">{{ page.role }}{% if page.location %} · {{ page.location }}{% endif %}</p>
+  <h1 class="intro-name">{{ page.heading }}</h1>
+  <div class="prose intro-body">
+    {{ content }}
   </div>
-</section>
-
-<section class="profile-grid">
-  {% if p.expertise %}
-  <div class="profile-block">
-    <h2 class="section-title">Expertise</h2>
-    <ul class="chips">
-      {% for skill in p.expertise %}<li>{{ skill }}</li>{% endfor %}
-    </ul>
-  </div>
-  {% endif %}
-
-  {% if p.domains %}
-  <div class="profile-block">
-    <h2 class="section-title">Work Domain</h2>
-    <ul class="chips">
-      {% for d in p.domains %}<li>{{ d }}</li>{% endfor %}
-    </ul>
-  </div>
+  {% if page.links %}
+  <ul class="link-row">
+    {% for link in page.links %}
+      <li><a href="{{ link.url }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ link.label }}</a></li>
+    {% endfor %}
+  </ul>
   {% endif %}
 </section>
 
-{% if p.experience %}
-<section class="section">
-  <h2 class="section-title">Experience</h2>
-  <ol class="timeline">
-    {% for job in p.experience %}
-      <li>
-        <div class="timeline-head">
-          <strong>{{ job.role }}</strong>
-          <span class="muted">{{ job.company }}</span>
-          <span class="timeline-period">{{ job.period }}</span>
-        </div>
-        {% if job.summary %}<div class="timeline-summary">{{ job.summary | markdownify }}</div>{% endif %}
+{% if page.experience %}
+<section class="block">
+  <h2 class="label">Experience</h2>
+  <ul class="rows">
+    {% for job in page.experience %}
+      <li class="row">
+        <span class="row-main">{{ job.role }}{% if job.company %}, {% if job.url %}<a href="{{ job.url }}" target="_blank" rel="noopener">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}{% endif %}</span>
+        <span class="row-side">{{ job.period }}</span>
       </li>
     {% endfor %}
-  </ol>
+  </ul>
 </section>
 {% endif %}
 
-<section class="section">
-  <h2 class="section-title">Recent Posts</h2>
-  {% assign recent = site.posts | slice: 0, 6 %}
-  {% if recent.size > 0 %}
-    {% include post-list.html posts=recent %}
-  {% else %}
-    <p class="muted">No posts yet.</p>
-  {% endif %}
+{% if page.projects %}
+<section class="block">
+  <h2 class="label">Projects</h2>
+  <ul class="rows">
+    {% for project in page.projects %}
+      <li class="row row-stack">
+        <span class="row-main">{% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</span>
+        {% if project.summary %}<span class="row-note">{{ project.summary }}</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
 </section>
+{% endif %}
 
-{{ content }}
+{% if page.education %}
+<section class="block">
+  <h2 class="label">Education</h2>
+  <ul class="rows">
+    {% for item in page.education %}
+      <li class="row">
+        <span class="row-main">{{ item.degree }}<span class="row-sub">{{ item.school }}</span></span>
+        {% if item.period %}<span class="row-side">{{ item.period }}</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if page.skills %}
+<section class="block">
+  <h2 class="label">Tools I use</h2>
+  <p class="skills">{{ page.skills }}</p>
+</section>
+{% endif %}
+
+{% assign recent = site.posts | slice: 0, 3 %}
+{% if recent.size > 0 %}
+<section class="block">
+  <h2 class="label">Recent writing</h2>
+  {% include post-list.html posts=recent %}
+  <p class="more"><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
+</section>
+{% endif %}

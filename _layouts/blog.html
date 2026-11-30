@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% if page.category %}
+  {% assign posts = site.posts | where_exp: "post", "post.categories contains page.category" %}
+{% else %}
+  {% assign posts = site.posts %}
+{% endif %}
+
+<header class="page-header">
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="page-desc">{{ page.description }}</p>{% endif %}
+</header>
+
+<nav class="tabs" aria-label="Categories">
+  <a href="{{ '/blog/' | relative_url }}"{% unless page.category %} class="active" aria-current="page"{% endunless %}>All</a>
+  {% for cat in site.data.categories %}
+    <a href="{{ cat.url | relative_url }}"{% if page.category == cat.title %} class="active" aria-current="page"{% endif %}>{{ cat.title }}</a>
+  {% endfor %}
+</nav>
+
+{% if posts.size > 0 %}
+  {% include post-list.html posts=posts %}
+{% else %}
+  <p class="empty">Nothing here yet.</p>
+{% endif %}
+
+{{ content }}

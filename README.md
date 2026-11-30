@@ -6,8 +6,9 @@ Personal blog built with Jekyll and deployed to GitHub Pages via GitHub Actions.
 
 | What | Where |
 | --- | --- |
-| Home page (bio, expertise, work domain, experience) | `_data/profile.yml` |
+| About page (intro, links, experience, projects, education) | `index.md` |
 | Top menu | `_data/navigation.yml` |
+| Blog categories | `_data/categories.yml` |
 | Site title, URL, social links | `_config.yml` |
 | Blog posts | `_posts/YYYY-MM-DD-title.md` |
 | Post images | `assets/img/posts/` |
@@ -18,7 +19,7 @@ Personal blog built with Jekyll and deployed to GitHub Pages via GitHub Actions.
 ---
 title: My Post Title
 date: 2026-10-14 10:00:00 +0600
-categories: [Backend]        # Backend | Web3 | System Design | Cloud
+categories: [Backend]
 tags: [django, api]
 description: Optional one-line summary shown in post lists.
 ---
@@ -26,9 +27,9 @@ description: Optional one-line summary shown in post lists.
 Text, `code`, and images: ![alt](/assets/img/posts/diagram.png)
 ```
 
-The category must exactly match a menu title so the post shows up on that page.
+Categories must match a title in `_data/categories.yml` (Backend, Web3, System Design, Cloud).
 
-To add a new category: add it to `_data/navigation.yml` and create a page like `backend.md`.
+To add a new category: add it to `_data/categories.yml` and create a page like `backend.md`.
 
 ## Local preview (Docker)
 

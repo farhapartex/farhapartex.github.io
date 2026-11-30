@@ -1,11 +1,4 @@
-# Top menu. "category" must match the category name used in posts' front matter.
-- title: Home
+- title: About
   url: /
-- title: Backend
-  url: /backend/
-- title: Web3
-  url: /web3/
-- title: System Design
-  url: /system-design/
-- title: Cloud
-  url: /cloud/
+- title: Blog
+  url: /blog/

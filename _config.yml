@@ -1,27 +1,23 @@
-# Site settings
 title: Md Nazmul Hasan
-tagline: Software Engineer
+tagline: Senior Software Engineer
 description: >-
-  Personal blog of Md Nazmul Hasan — notes on backend engineering, Web3,
+  Md Nazmul Hasan, senior software engineer in Sydney. Notes on backend engineering, Web3,
   system design and cloud.
 author:
   name: Md Nazmul Hasan
   email: hasan08sust@gmail.com
 
-# Change to "https://yourdomain.com" once your custom domain is set up
 url: "https://farhapartex.github.io"
 baseurl: ""
-timezone: Asia/Dhaka
+timezone: Australia/Sydney
 lang: en
 
-# Links shown in the footer (leave empty to hide)
 social:
   github: farhapartex
-  linkedin: # your LinkedIn username
-  twitter: # your Twitter/X username
+  linkedin: md-nazmul-hasan-08
+  twitter:
   email: hasan08sust@gmail.com
 
-# Build settings
 markdown: kramdown
 kramdown:
   input: GFM
