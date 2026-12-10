@@ -53,8 +53,8 @@ education:
 skills: Python, Go, JavaScript, TypeScript, Django, FastAPI, Gin, React, Next.js, PostgreSQL, Redis, Solidity, Foundry, AWS, Docker, Kubernetes
 ---
 
-I'm a full stack software engineer with over eight years of experience building products end to end, from backend systems in Python and Go to frontends in React, mostly on AWS.
+Hey, I'm Nazmul. I'm a full stack software engineer and I've been building software for about eight years now. Mostly Python and Go on the backend, React on the front, and AWS holding it all together.
 
-Lately I've been working on LLM-powered products: AI agents, embedding pipelines and the APIs around them. Before that I built analytics systems over a 60TB dataset, and I spend a good part of my free time writing and testing Solidity smart contracts.
+These days I'm deep into AI. I build AI-native apps, which means a lot of agents that call tools, embedding pipelines and fine-tuning models. Before that I spent years on backend systems that move a lot of data in production, so I care a lot about things not falling over. When I have free time, I play around with Solidity smart contracts.
 
-I'm comfortable working with teams of any size, across any timezone. This site is where I write about backend engineering, Web3, system design and the cloud.
+I'm happy working with any team, in any timezone. This blog is where I write down what I learn about backend, Web3, system design and the cloud.

@@ -64,12 +64,3 @@ layout: default
   <p class="skills">{{ page.skills }}</p>
 </section>
 {% endif %}
-
-{% assign recent = site.posts | slice: 0, 3 %}
-{% if recent.size > 0 %}
-<section class="block">
-  <h2 class="label">Recent writing</h2>
-  {% include post-list.html posts=recent %}
-  <p class="more"><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
-</section>
-{% endif %}
