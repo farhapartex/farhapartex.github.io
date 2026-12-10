@@ -1,6 +1,6 @@
 ---
 title: RAG Without the Headache
-date: 2026-12-11 10:00:00 +1100
+date: 2026-12-10 10:00:00 +1100
 categories: [AI]
 tags: [agents, embeddings]
 description: A good lawyer checks the files before giving advice, and RAG teaches AI to do the same. Here's how it works, explained through one simple story.
